@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Parent Login{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h1>Parent Login</h1>
+        <p>Login to monitor your child's academic progress.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="primary">
+                Login as Parent
+            </button>
+        </form>
+
+        <p>
+            <a href="/">Back to Home</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

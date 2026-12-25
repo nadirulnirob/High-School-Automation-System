@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ student.full_name }} | Student Profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">STUDENT PROFILE</p><h1>{{ student.full_name }}</h1><p class="muted">{{ student.student_id }} · {{ student.class_name }} · Roll {{ student.roll_number }}</p></div><a class="primary link-btn" href="/admin/school/student/{{ student.pk }}/change/">Edit Student</a></div>
+<div class="panel profile-grid">
+<div><span class="muted">Bangla Name</span><strong>{{ student.bangla_name|default:"—" }}</strong></div>
+<div><span class="muted">Academic Year</span><strong>{{ student.academic_year }}</strong></div>
+<div><span class="muted">Section</span><strong>{{ student.section|default:"—" }}</strong></div>
+<div><span class="muted">Group</span><strong>{{ student.group|default:"—" }}</strong></div>
+<div><span class="muted">Date of Birth</span><strong>{{ student.date_of_birth|default:"—" }}</strong></div>
+<div><span class="muted">Gender</span><strong>{{ student.get_gender_display|default:"—" }}</strong></div>
+<div><span class="muted">Guardian</span><strong>{{ student.guardian|default:"—" }}</strong></div>
+<div><span class="muted">Guardian Phone</span><strong>{{ student.guardian.phone|default:"—" }}</strong></div>
+<div><span class="muted">Status</span><strong>{{ student.get_status_display }}</strong></div>
+</div>
+<div class="two-col">
+<div class="panel"><h2>Exam Marks</h2><table><tr><th>Exam</th><th>Subject</th><th>Total</th><th>Grade</th></tr>{% for m in marks %}<tr><td>{{ m.exam }}</td><td>{{ m.subject }}</td><td>{{ m.total }}</td><td>{{ m.grade }}</td></tr>{% empty %}<tr><td colspan="4">No marks entered.</td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Attendance</h2><table><tr><th>Date</th><th>Status</th></tr>{% for a in attendance %}<tr><td>{{ a.date }}</td><td>{{ a.get_status_display }}</td></tr>{% empty %}<tr><td colspan="2">No attendance records.</td></tr>{% endfor %}</table></div>
+</div>
+<div class="panel"><h2>Fees & Payments</h2><table><tr><th>Fee</th><th>Month</th><th>Amount</th><th>Status</th></tr>{% for f in fees %}<tr><td>{{ f.fee_type }}</td><td>{{ f.month|default:"—" }}</td><td>৳ {{ f.amount }}</td><td>{% if f.is_paid %}Paid{% else %}Due{% endif %}</td></tr>{% empty %}<tr><td colspan="4">No fee records.</td></tr>{% endfor %}</table></div>
+{% endblock %}

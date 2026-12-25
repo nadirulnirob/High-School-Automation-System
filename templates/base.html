@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% block title %}Abdur Rahman High School{% endblock %}</title>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <style>
+    .header-menu {
+      position: relative;
+      display: inline-block;
+      margin-left: 12px;
+    }
+
+    .header-menu summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 27px;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    .header-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .header-menu summary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .header-menu-content {
+      position: absolute;
+      top: 45px;
+      right: 0;
+      min-width: 190px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.20);
+      padding: 8px 0;
+      z-index: 9999;
+    }
+
+    .header-menu-content a {
+      display: block;
+      padding: 11px 17px;
+      color: #153b5b;
+      text-decoration: none;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .header-menu-content a:hover {
+      background: #f0f4f8;
+      color: #d49b13;
+    }
+
+    .header-menu-content .menu-divider {
+      height: 1px;
+      background: #e5eaf0;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+
+    <div>
+      <div class="school-name">Abdur Rahman High School</div>
+      <small>School Management System · Classes 6–10</small>
+    </div>
+
+    <div class="top-actions">
+
+      {% if user.is_authenticated %}
+
+      <span>
+        {{ user.get_full_name|default:user.username }}
+      </span>
+
+      {% if user.is_staff %}
+      <a href="/admin/">Admin Panel</a>
+      {% endif %}
+
+      <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout">Logout</button>
+      </form>
+
+      {% else %}
+
+      <details class="header-menu">
+        <summary aria-label="Open navigation menu" title="Menu">☰</summary>
+
+        <div class="header-menu-content">
+          <a href="{% url 'admin_login' %}">🛡️ Admin Login</a>
+          <a href="{% url 'teacher_login' %}">👨‍🏫 Teacher Login</a>
+          <a href="{% url 'student_login' %}">🎓 Student Login</a>
+
+          <div class="menu-divider"></div>
+
+          <a href="{% url 'home' %}#latest-notices">📢 Notice</a>
+          <a href="{% url 'home' %}#our-teachers">👨‍🏫 Teacher List</a>
+        </div>
+      </details>
+
+      {% endif %}
+
+    </div>
+
+  </header>
+
+  <div class="layout">
+
+    {% if user.is_authenticated %}
+
+    <aside class="sidebar">
+
+      {% if user.is_superuser or user.school_profile.role == "ADMIN" %}
+
+      <a href="{% url 'dashboard' %}" class="nav-home">
+        Admin Dashboard
+      </a>
+
+      {% for group, links in module_groups %}
+      <div class="nav-heading">{{ group }}</div>
+
+      {% for slug, label in links %}
+      <a href="{% url 'module_list' slug %}">{{ label }}</a>
+      {% endfor %}
+      {% endfor %}
+
+      {% if user.is_staff %}
+      <a href="/admin/">Manage Data (Admin)</a>
+      {% endif %}
+
+      {% elif user.school_profile.role == "TEACHER" %}
+
+      <a href="{% url 'teacher_dashboard' %}" class="nav-home">
+        Teacher Dashboard
+      </a>
+
+      {% elif user.school_profile.role == "STUDENT" %}
+
+      <a href="{% url 'student_dashboard' %}" class="nav-home">
+        Student Dashboard
+      </a>
+
+      {% endif %}
+
+    </aside>
+
+    {% endif %}
+
+    <main class="content">
+      {% block content %}
+      {% endblock %}
+    </main>
+
+  </div>
+
+  <footer>
+    © {% now "Y" %} Abdur Rahman High School · Academic Management Portal
+  </footer>
+
+</body>
+
+</html>

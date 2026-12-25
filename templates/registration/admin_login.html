@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Abdur Rahman High School{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">ADMINISTRATION PORTAL</p>
+        <h1>Admin Login</h1>
+        <p class="muted">Access school management and administration.</p>
+    </div>
+</div>
+
+<div class="panel" style="max-width:500px; margin:30px auto;">
+    <h2>Welcome, Administrator</h2>
+
+    {% if form.errors %}
+    <p style="color:#dc2626;">Invalid username or password.</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom:18px;">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+        </div>
+
+        <div style="margin-bottom:18px;">
+            <label for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+        </div>
+
+        <button type="submit" class="primary">Login as Admin</button>
+    </form>
+
+    <p style="margin-top:20px;">
+        <a href="{% url 'home' %}">← Back to Homepage</a>
+    </p>
+</div>
+
+{% endblock %}

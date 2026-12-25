@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | Abdur Rahman High School{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h1>Welcome, {{ student.full_name }}</h1>
+        <p class="muted">Your academic information and activities.</p>
+    </div>
+</div>
+
+<div class="panel profile-grid">
+    <div>
+        <span class="muted">Student Name</span>
+        <strong>{{ student.full_name }}</strong>
+    </div>
+
+    <div>
+        <span class="muted">Student ID</span>
+        <strong>{{ student.student_id }}</strong>
+    </div>
+
+    <div>
+        <span class="muted">Class</span>
+        <strong>{{ student.class_name }}</strong>
+    </div>
+
+    <div>
+        <span class="muted">Roll Number</span>
+        <strong>{{ student.roll_number }}</strong>
+    </div>
+
+    <div>
+        <span class="muted">Section</span>
+        <strong>{{ student.section|default:"—" }}</strong>
+    </div>
+
+    <div>
+        <span class="muted">Academic Year</span>
+        <strong>{{ student.academic_year }}</strong>
+    </div>
+
+    <div>
+        <span class="muted">Group</span>
+        <strong>{{ student.group|default:"—" }}</strong>
+    </div>
+
+    <div>
+        <span class="muted">Status</span>
+        <strong>{{ student.get_status_display }}</strong>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Exam Results</h2>
+    <table>
+        <tr>
+            <th>Exam</th>
+            <th>Subject</th>
+            <th>Total Marks</th>
+            <th>Grade</th>
+        </tr>
+
+        {% for m in marks %}
+        <tr>
+            <td>{{ m.exam }}</td>
+            <td>{{ m.subject }}</td>
+            <td>{{ m.total }}</td>
+            <td>{{ m.grade }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No exam results available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="panel">
+    <h2>Attendance Records For student</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Remarks</th>
+        </tr>
+
+        {% for a in attendance %}
+        <tr>
+            <td>{{ a.date }}</td>
+            <td>{{ a.get_status_display }}</td>
+            <td>{{ a.remarks|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No attendance records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="panel">
+    <h2>Fees Information</h2>
+    <table>
+        <tr>
+            <th>Fee Type</th>
+            <th>Month</th>
+            <th>Amount</th>
+            <th>Status</th>
+        </tr>
+
+        {% for f in fees %}
+        <tr>
+            <td>{{ f.fee_type }}</td>
+            <td>{{ f.month|default:"—" }}</td>
+            <td>৳ {{ f.amount }}</td>
+            <td>
+                {% if f.is_paid %}
+                Paid
+                {% else %}
+                Due
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No fee records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="panel">
+    <h2>School Notices</h2>
+
+    {% for notice in notices %}
+    <div class="notice-item">
+        <h3>{{ notice.title }}</h3>
+        <p>{{ notice.body }}</p>
+        <small>{{ notice.publish_date }}</small>
+    </div>
+    {% empty %}
+    <p>No notices available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

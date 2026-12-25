@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | School Management{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">SCHOOL MANAGEMENT</p><h1>{{ title }}</h1><p class="muted">{{ count }} record(s) found · showing up to 250 records</p></div><a class="primary link-btn" href="/admin/school/{{ module|slugify }}/add/">Add Record in Admin</a></div>
+<div class="panel table-panel">
+{% if rows %}
+<div class="table-scroll"><table><thead><tr>{% for field in fields %}<th>{{ field|title|cut:"_" }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in rows %}<tr>{% for value in row %}<td>{{ value|default:"—" }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty"><h3>No records found</h3><p>Add records through the Django Admin panel. Start by creating academic years, classes, sections and users.</p><a href="/admin/" class="primary link-btn">Open Admin Panel</a></div>{% endif %}
+</div>
+{% endblock %}

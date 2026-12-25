@@ -1,0 +1,588 @@
+{% extends "base.html" %}
+
+{% block title %}Abdur Rahman High School{% endblock %}
+
+{% block content %}
+
+<style>
+    /* GENERAL */
+    .home-section {
+        margin-top: 45px;
+    }
+
+    .home-section h2 {
+        color: red;
+        border-bottom: 3px solid #e8b735;
+        padding-bottom: 10px;
+        margin-bottom: 22px;
+        font-size: 26px;
+        a
+    }
+
+    /* ADMISSION TICKER */
+    .admission-ticker {
+        width: 100%;
+        overflow: hidden;
+        background: #f0b429;
+        color: #142e4b;
+        padding: 13px 0;
+        margin: 18px 0 25px;
+        border-radius: 6px;
+        white-space: nowrap;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .ticker-content {
+        display: inline-block;
+        padding-left: 100%;
+        animation: tickerMove 28s linear infinite;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .ticker-content span {
+        margin-right: 65px;
+    }
+
+    .ticker-content:hover {
+        animation-play-state: paused;
+    }
+
+    @keyframes tickerMove {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+
+    /* HERO SECTION */
+    .hero {
+        background:
+            linear-gradient(120deg,
+                rgba(16, 46, 80, 0.90),
+                rgba(23, 107, 87, 0.78)),
+            url("/media/imageabd.jpeg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        color: white;
+        padding: 100px 25px;
+        border-radius: 14px;
+        text-align: center;
+        min-height: 330px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero .welcome {
+        font-size: 17px;
+        letter-spacing: 3px;
+        font-weight: bold;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        margin: 12px 0;
+        line-height: 1.3;
+    }
+
+    .hero p {
+        font-size: 17px;
+        margin: 7px 0;
+    }
+
+    /* LOGIN PORTAL */
+    .login-section {
+        margin-top: 45px;
+        padding: 30px 20px;
+        background: #f3f7fb;
+        border-radius: 12px;
+    }
+
+    .login-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-heading h2 {
+        color: #153b5b;
+        font-size: 28px;
+        border: none;
+        margin-bottom: 8px;
+    }
+
+    .login-heading p {
+        color: #667788;
+        font-size: 15px;
+    }
+
+    .login-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+
+    .login-card {
+        background: white;
+        text-align: center;
+        padding: 30px 20px;
+        border-radius: 12px;
+        border: 1px solid #e1e8ef;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+    }
+
+    .login-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    }
+
+    .login-icon {
+        font-size: 43px;
+        margin-bottom: 12px;
+    }
+
+    .login-card h3 {
+        color: #174c72;
+        margin: 8px 0;
+        font-size: 21px;
+    }
+
+    .login-card p {
+        color: #667788;
+        font-size: 14px;
+        min-height: 85px;
+        line-height: 1.6;
+    }
+
+    .login-card a {
+        display: inline-block;
+        background: #174c72;
+        color: white;
+        padding: 11px 22px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 12px;
+        transition: 0.3s;
+    }
+
+    .login-card a:hover {
+        background: #e8b735;
+        color: #142e4b;
+    }
+
+    /* HOME GRID */
+    .home-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    /* GENERAL CARDS */
+    .home-card {
+        background: white;
+        padding: 22px;
+        border-radius: 10px;
+        border: 1px solid #e5eaf0;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        transition: 0.3s;
+    }
+
+    .home-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .home-card h3 {
+        color: #174c72;
+        margin-top: 0;
+    }
+
+    /* NOTICE SECTION */
+    .notice-row {
+        padding: 16px;
+        background: white;
+        border: 1px solid #e5eaf0;
+        border-left: 4px solid #e8b735;
+        border-radius: 7px;
+        margin-bottom: 12px;
+    }
+
+    .notice-row strong {
+        color: #174c72;
+        font-size: 17px;
+    }
+
+    .notice-date {
+        color: #777;
+        font-size: 13px;
+    }
+
+    /* FOOTER */
+    .home-footer {
+        margin-top: 50px;
+        padding: 40px 20px;
+        background: #142e4b;
+        color: white;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+    .home-footer h2 {
+        margin-top: 0;
+    }
+
+    .home-footer p {
+        color: #dce6ef;
+    }
+
+    .home-footer a {
+        display: inline-block;
+        color: #f0b429;
+        font-weight: bold;
+        text-decoration: none;
+        margin-top: 10px;
+    }
+
+    .home-footer a:hover {
+        color: white;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1000px) {
+        .login-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 700px) {
+
+        .home-grid,
+        .login-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero {
+            padding: 65px 15px;
+            min-height: 280px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+        }
+
+        .hero p {
+            font-size: 15px;
+        }
+
+        .hero .welcome {
+            font-size: 14px;
+        }
+
+        .ticker-content {
+            font-size: 14px;
+        }
+
+        .home-section h2 {
+            font-size: 23px;
+        }
+
+        .login-heading h2 {
+            font-size: 24px;
+        }
+    }
+</style>
+
+
+<!-- ADMISSION ANNOUNCEMENT TICKER -->
+<div class="admission-ticker">
+
+    <div class="ticker-content">
+
+        <span>📢 ADMISSION OPEN! ভর্তি চলছে ৬ষ্ঠ থেকে ৯ম শ্রেণি পর্যন্ত।</span>
+
+        <span>🎓 নতুন শিক্ষাবর্ষে Abdur Rahman High School-এ শিক্ষার্থী ভর্তি চলছে।</span>
+
+        <span>📚 মানসম্মত শিক্ষা, অভিজ্ঞ শিক্ষক এবং সুন্দর শিক্ষার পরিবেশ।</span>
+
+        <span>🏫 ভর্তি সংক্রান্ত বিস্তারিত তথ্যের জন্য স্কুল অফিসে যোগাযোগ করুন।</span>
+
+        <span>🌟 Education • Discipline • Character</span>
+
+        <span>📢 Secure Your Admission Today!</span>
+
+    </div>
+
+</div>
+
+
+<!-- HERO SECTION -->
+<div class="hero">
+
+    <p class="welcome">WELCOME TO</p>
+
+    <h1>ABDUR RAHMAN HIGH SCHOOL</h1>
+
+    <p>Education • Discipline • Character</p>
+
+    <p>Building Knowledge, Creating a Better Future</p>
+
+</div>
+
+
+<!-- LOGIN PORTAL SECTION -->
+<div class="login-section" id="login-portal">
+
+    <div class="login-heading">
+
+        <h2>Login to Your Portal</h2>
+
+        <p>
+            Select your account type to access the School Management System.
+        </p>
+
+    </div>
+
+    <div class="login-grid">
+
+        <!-- ADMIN LOGIN -->
+        <div class="login-card">
+
+            <div class="login-icon">🛡️</div>
+
+            <h3>Admin Portal</h3>
+
+            <p>
+                Manage students, teachers, classes, examinations,
+                attendance, fees and school activities.
+            </p>
+
+            <a href="{% url 'admin_login' %}">
+                Admin Login →
+            </a>
+
+        </div>
+
+
+        <!-- TEACHER LOGIN -->
+        <div class="login-card">
+
+            <div class="login-icon">👨‍🏫</div>
+
+            <h3>Teacher Portal</h3>
+
+            <p>
+                Manage assigned classes, student attendance,
+                examination marks and academic records.
+            </p>
+
+            <a href="{% url 'teacher_login' %}">
+                Teacher Login →
+            </a>
+
+        </div>
+
+
+        <!-- STUDENT LOGIN -->
+        <div class="login-card">
+
+            <div class="login-icon">🎓</div>
+
+            <h3>Student Portal</h3>
+
+            <p>
+                View examination results, attendance,
+                fees, notices and academic information.
+            </p>
+
+            <a href="{% url 'student_login' %}">
+                Student Login →
+            </a>
+
+        </div>
+
+
+        <!-- PARENT LOGIN -->
+        <div class="login-card">
+
+            <div class="login-icon">👨‍👩‍👧</div>
+
+            <h3>Parent Portal</h3>
+
+            <p>
+                Monitor your children's examination results,
+                attendance, fees, payments and academic progress.
+            </p>
+
+            <a href="{% url 'parent_login' %}">
+                Parent Login →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT SCHOOL -->
+<div class="home-section">
+
+    <h2>Welcome to Our Institution</h2>
+
+    <div class="home-card">
+
+        <h3>About Our School</h3>
+
+        <p>
+            Abdur Rahman High School is committed to providing
+            quality education and developing knowledgeable,
+            disciplined and responsible students.
+
+            Our institution focuses on academic excellence,
+            moral values and extracurricular activities.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ACADEMIC INFORMATION -->
+<div class="home-section">
+
+    <h2>Our Academic Information</h2>
+
+    <div class="home-grid">
+
+        <div class="home-card">
+
+            <h3>Classes 6–10</h3>
+
+            <p>
+                Quality secondary education for students
+                with a focus on academic development.
+            </p>
+
+        </div>
+
+        <div class="home-card">
+
+            <h3>Experienced Teachers</h3>
+
+            <p>
+                Dedicated teachers committed to better
+                learning and student development.
+            </p>
+
+        </div>
+
+        <div class="home-card">
+
+            <h3>Examination & Results</h3>
+
+            <p>
+                Regular examinations and academic
+                evaluation to monitor student progress.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TEACHERS SECTION -->
+<div class="home-section" id="our-teachers">
+
+    <h2>Our Teachers</h2>
+
+    <div class="home-grid">
+
+        {% for teacher in teachers %}
+
+        <div class="home-card">
+
+            <h3>{{ teacher.full_name }}</h3>
+
+            <p>{{ teacher.get_designation_display }}</p>
+
+            <p>{{ teacher.department }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <div class="home-card">
+            Teacher information will be published soon.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- NOTICE SECTION -->
+<div class="home-section" id="latest-notices">
+
+    <h2>Latest Notices</h2>
+
+    {% for notice in notices %}
+
+    <div class="notice-row">
+
+        <strong>{{ notice.title }}</strong>
+
+        <p class="notice-date">
+            Published: {{ notice.publish_date }}
+        </p>
+
+        <p>
+            {{ notice.body|truncatechars:150 }}
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <div class="home-card">
+        No notices published yet.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- FOOTER -->
+<div class="home-footer">
+
+    <h2>Abdur Rahman High School</h2>
+
+    <p>Education • Discipline • Character</p>
+
+    <p>School Management System</p>
+
+    <a href="#login-portal">
+        Student / Teacher / Parent / Admin Login →
+    </a>
+
+    <p style="font-size: 13px; margin-top: 25px;">
+        © {% now "Y" %} Abdur Rahman High School. All Rights Reserved.
+    </p>
+
+</div>
+
+{% endblock %}

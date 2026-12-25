@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login | Abdur Rahman High School{% endblock %}
+{% block content %}
+<div class="login-wrap"><div class="panel login-panel">
+<h1>Welcome Back</h1><p>Sign in to the school management portal.</p>
+{% if form.errors %}<div class="alert">Username or password is incorrect. Please try again.</div>{% endif %}
+<form method="post">{% csrf_token %}
+<label>Username</label>{{ form.username }}
+<label>Password</label>{{ form.password }}
+<input type="hidden" name="next" value="{{ next }}">
+<button class="primary full">Login</button>
+</form><p class="muted">Ask the school administrator for your login account.</p>
+</div></div>
+{% endblock %}

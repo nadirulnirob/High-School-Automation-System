@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Login | Abdur Rahman High School{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">TEACHER PORTAL</p>
+        <h1>Teacher Login</h1>
+        <p class="muted">Login to access your teaching dashboard.</p>
+    </div>
+</div>
+
+<div class="panel" style="max-width: 500px; margin: 30px auto;">
+
+    <h2>Welcome, Teacher</h2>
+
+    {% if form.errors %}
+    <p style="color: #dc2626;">
+        Invalid username or password. Please try again.
+    </p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 18px;">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+        </div>
+
+        <div style="margin-bottom: 18px;">
+            <label for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+        </div>
+
+        <button type="submit" class="primary">
+            Login to Teacher Portal
+        </button>
+
+    </form>
+
+    <p style="margin-top: 20px;">
+        <a href="{% url 'home' %}">← Back to Homepage</a>
+    </p>
+
+</div>
+
+{% endblock %}
